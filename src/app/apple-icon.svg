@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <circle cx="90" cy="90" r="90" fill="#111111"/>
+  <text
+    x="90"
+    y="118"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+    font-size="96"
+    font-weight="500"
+    fill="#F8F6F2"
+  >k</text>
+</svg>
