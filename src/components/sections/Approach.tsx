@@ -1,50 +1,29 @@
+"use client";
+
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-
-const steps = [
-  {
-    number: "01",
-    title: "Анализ товара",
-    description: "Изучаю продукт, категорию и конкурентов",
-  },
-  {
-    number: "02",
-    title: "Поиск причины покупки",
-    description: "Нахожу главное преимущество, за которое платят",
-  },
-  {
-    number: "03",
-    title: "Структура карточки",
-    description: "Планирую слайды — один смысл на каждый",
-  },
-  {
-    number: "04",
-    title: "Концепция",
-    description: "Создаю визуальное направление и стиль",
-  },
-  {
-    number: "05",
-    title: "Финальный дизайн",
-    description: "Довожу до результата с учётом правок",
-  },
-];
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export function Approach() {
+  const { t } = useLanguage();
+  const steps = t.approach.steps.map((step, index) => ({
+    ...step,
+    number: String(index + 1).padStart(2, "0"),
+  }));
+
   return (
     <section id="approach" className="bg-white py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <FadeIn>
           <SectionHeading
-            title="Мой подход"
-            subtitle="Не просто красивые картинки — системный процесс, который превращает товар в продающий визуал"
+            title={t.approach.title}
+            subtitle={t.approach.subtitle}
           />
         </FadeIn>
 
-        {/* Desktop horizontal timeline */}
         <div className="hidden md:block">
           <FadeIn delay={0.1}>
             <div className="relative">
-              {/* Connection line */}
               <div className="absolute left-0 right-0 top-[2.75rem] h-px bg-ink/8" />
 
               <div className="grid grid-cols-5 gap-6">
@@ -73,7 +52,6 @@ export function Approach() {
           </FadeIn>
         </div>
 
-        {/* Mobile vertical timeline */}
         <div className="md:hidden">
           <div className="space-y-0">
             {steps.map((step, index) => (

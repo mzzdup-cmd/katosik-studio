@@ -5,16 +5,18 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { TELEGRAM_URL } from "@/lib/site";
-
-const navItems = [
-  { label: "Кейсы", href: "#cases" },
-  { label: "Подход", href: "#approach" },
-  { label: "Форматы", href: "#pricing" },
-  { label: "Отзывы", href: "#reviews" },
-];
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export function Header() {
+  const { t, locale, toggleLocale } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
+
+  const navItems = [
+    { label: t.header.cases, href: "#cases" },
+    { label: t.header.approach, href: "#approach" },
+    { label: t.header.pricing, href: "#pricing" },
+    { label: t.header.reviews, href: "#reviews" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -52,13 +54,21 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" asChild>
+          <button
+            type="button"
+            onClick={toggleLocale}
+            className="rounded-full border border-ink/10 px-3 py-1.5 text-xs font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"
+            aria-label={locale === "ru" ? "Switch to Chinese" : "Переключить на русский"}
+          >
+            {locale === "ru" ? t.header.switchToZh : t.header.switchToRu}
+          </button>
+          <Button variant="outline" size="sm" className="hidden sm:inline-flex" asChild>
             <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
-              Связаться в Telegram
+              {t.header.telegram}
             </a>
           </Button>
           <Button variant="accent" size="sm" asChild>
-            <a href="#contact">Тестовый дизайн</a>
+            <a href="#contact">{t.header.cta}</a>
           </Button>
         </div>
       </div>

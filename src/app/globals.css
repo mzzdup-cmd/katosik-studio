@@ -32,6 +32,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html[lang="zh-CN"] body {
+  font-family: var(--font-noto-sc), "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
 ::selection {
   background: rgba(255, 138, 61, 0.2);
   color: var(--ink);

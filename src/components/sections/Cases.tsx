@@ -7,12 +7,9 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import {
-  cases,
-  categoryLabels,
-  type CaseCategory,
-  type CaseStudy,
-} from "@/data/cases";
+import { cases, type CaseCategory, type CaseStudy } from "@/data/cases";
+import type { CaseCategoryKey } from "@/i18n/types";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const categories: (CaseCategory | "all")[] = [
   "all",
@@ -24,6 +21,7 @@ const categories: (CaseCategory | "all")[] = [
 ];
 
 export function Cases() {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<CaseCategory | "all">(
     "all"
   );
@@ -38,10 +36,7 @@ export function Cases() {
     <section id="cases" className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <FadeIn>
-          <SectionHeading
-            title="Кейсы"
-            subtitle="Каждый проект — от поиска главного преимущества до финального визуала"
-          />
+          <SectionHeading title={t.cases.title} subtitle={t.cases.subtitle} />
         </FadeIn>
 
         <FadeIn delay={0.1}>
@@ -57,7 +52,9 @@ export function Cases() {
                     : "bg-white text-ink/50 hover:text-ink"
                 )}
               >
-                {cat === "all" ? "Все" : categoryLabels[cat]}
+                {cat === "all"
+                  ? t.cases.filterAll
+                  : t.cases.categories[cat as CaseCategoryKey]}
               </button>
             ))}
           </div>
@@ -83,7 +80,15 @@ export function Cases() {
   );
 }
 
-function CaseSlideThumbnails({ caseItem }: { caseItem: CaseStudy }) {
+function CaseSlideThumbnails({
+  caseItem,
+  title,
+}: {
+  caseItem: CaseStudy;
+  title: string;
+}) {
+  const { t } = useLanguage();
+
   return (
     <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
       {caseItem.slideImages.map((src, index) => (
@@ -93,7 +98,7 @@ function CaseSlideThumbnails({ caseItem }: { caseItem: CaseStudy }) {
         >
           <Image
             src={src}
-            alt={`${caseItem.title} — слайд ${index + 1}`}
+            alt={t.cases.slideAlt(title, index + 1)}
             width={1086}
             height={1448}
             className="block h-auto w-full rounded-xl"
@@ -114,6 +119,10 @@ function CaseCard({
   isExpanded: boolean;
   onToggle: () => void;
 }) {
+  const { t } = useLanguage();
+  const copy = t.cases.items[caseItem.id];
+  if (!copy) return null;
+
   return (
     <motion.div
       layout
@@ -126,23 +135,23 @@ function CaseCard({
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <span className="text-xs font-medium uppercase tracking-wider text-ink/35">
-              {categoryLabels[caseItem.category]}
+              {t.cases.categories[caseItem.category]}
             </span>
             <span className="text-xs text-ink/25">·</span>
             <span className="text-xs text-ink/35">
-              {caseItem.slideImages.length} слайдов
+              {t.cases.slidesCount(caseItem.slideImages.length)}
             </span>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <h3 className="text-xl font-medium tracking-tight text-ink md:text-2xl">
-              {caseItem.title}
+              {copy.title}
             </h3>
             {caseItem.badges.map((badge) => (
               <span
                 key={badge}
                 className="rounded-full border border-ink/[0.06] bg-cream/70 px-2 py-0.5 text-[10px] font-medium text-ink/45"
               >
-                {badge}
+                {t.cases.badges[badge]}
               </span>
             ))}
           </div>
@@ -168,18 +177,21 @@ function CaseCard({
               <div className="grid gap-8 lg:grid-cols-[120px_1fr] lg:gap-10">
                 <div>
                   <p className="mb-3 text-xs font-medium uppercase tracking-wider text-ink/35">
-                    Слайды
+                    {t.cases.slidesLabel}
                   </p>
-                  <CaseSlideThumbnails caseItem={caseItem} />
+                  <CaseSlideThumbnails
+                    caseItem={caseItem}
+                    title={copy.title}
+                  />
                 </div>
 
                 <div className="space-y-8">
                   <div>
                     <p className="mb-3 text-xs font-medium uppercase tracking-wider text-ink/35">
-                      Что исправлено
+                      {t.cases.fixesLabel}
                     </p>
                     <ul className="space-y-2">
-                      {caseItem.fixes.map((fix) => (
+                      {copy.fixes.map((fix) => (
                         <li
                           key={fix}
                           className="flex items-start gap-2 text-sm text-ink/60"
@@ -193,10 +205,10 @@ function CaseCard({
 
                   <div>
                     <p className="mb-3 text-xs font-medium uppercase tracking-wider text-ink/35">
-                      Раскрытые преимущества
+                      {t.cases.benefitsLabel}
                     </p>
                     <ul className="space-y-2">
-                      {caseItem.benefits.map((benefit) => (
+                      {copy.benefits.map((benefit) => (
                         <li
                           key={benefit}
                           className="flex items-start gap-2 text-sm text-ink"

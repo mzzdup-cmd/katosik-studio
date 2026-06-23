@@ -1,19 +1,23 @@
+"use client";
+
 import { FadeIn } from "@/components/shared/FadeIn";
 import { CaseCompareCard } from "@/components/sections/CaseCompareCard";
 import { beforeAfterCases } from "@/data/beforeAfterCases";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export function BeforeAfterShowcase() {
+  const { t } = useLanguage();
+
   return (
     <section id="before-after" className="bg-white py-14 md:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <FadeIn>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
-              Покупатель принимает решение за секунды
+              {t.beforeAfter.title}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink/45 md:mt-4 md:text-base">
-              Показываю на реальных проектах, как меняется восприятие товара
-              после редизайна карточек.
+              {t.beforeAfter.subtitle}
             </p>
           </div>
         </FadeIn>

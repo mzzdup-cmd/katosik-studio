@@ -1,11 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/shared/FadeIn";
-import {
-  approachCases,
-  approachClosing,
-  type ApproachCase,
-} from "@/data/approachCases";
+import { approachCases, type ApproachCase } from "@/data/approachCases";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 function ApproachCaseBlock({
   caseItem,
@@ -14,6 +13,10 @@ function ApproachCaseBlock({
   caseItem: ApproachCase;
   index: number;
 }) {
+  const { t } = useLanguage();
+  const copy = t.redesignApproach.cases[caseItem.id];
+  if (!copy) return null;
+
   const imageLeft = caseItem.imagePosition === "left";
 
   return (
@@ -25,7 +28,6 @@ function ApproachCaseBlock({
             !imageLeft && "lg:[&>*:first-child]:order-2"
           )}
         >
-          {/* Image + number */}
           <div
             className={cn(
               "flex items-start gap-3 md:gap-5 lg:gap-6",
@@ -38,7 +40,7 @@ function ApproachCaseBlock({
             <div className="min-w-0 flex-1 overflow-hidden rounded-[28px] border border-ink/[0.06] shadow-soft md:rounded-[32px]">
               <Image
                 src={caseItem.imageSrc}
-                alt={caseItem.imageAlt}
+                alt={copy.imageAlt}
                 width={caseItem.imageWidth}
                 height={caseItem.imageHeight}
                 className="block h-auto w-full"
@@ -47,17 +49,16 @@ function ApproachCaseBlock({
             </div>
           </div>
 
-          {/* Content */}
           <div className="lg:py-4">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-              Кейс {caseItem.number}
+              {t.redesignApproach.caseLabel(caseItem.number)}
             </p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-ink md:text-3xl">
-              {caseItem.title}
+              {copy.title}
             </h3>
 
             <div className="mt-8 space-y-7 md:mt-10 md:space-y-8">
-              {caseItem.steps.map((step) => (
+              {copy.steps.map((step) => (
                 <div key={step.label}>
                   <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink/35">
                     {step.label}
@@ -76,17 +77,18 @@ function ApproachCaseBlock({
 }
 
 export function RedesignApproach() {
+  const { t } = useLanguage();
+
   return (
     <section id="redesign-approach" className="bg-white py-20 md:py-28 lg:py-36">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <FadeIn>
           <div className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-medium leading-[1.1] tracking-tight text-ink md:text-5xl">
-              Как я подхожу к редизайну карточек
+              {t.redesignApproach.title}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink/50 md:mt-6 md:text-lg">
-              Каждый проект начинается не с красивой картинки, а с поиска
-              причины, по которой покупатель должен выбрать именно этот товар.
+              {t.redesignApproach.subtitle}
             </p>
           </div>
         </FadeIn>
@@ -104,7 +106,7 @@ export function RedesignApproach() {
         <FadeIn delay={0.2}>
           <blockquote className="mx-auto mt-24 max-w-3xl border-t border-ink/8 pt-12 text-center md:mt-32 md:pt-16">
             <p className="text-lg font-medium leading-relaxed tracking-tight text-ink md:text-xl md:leading-relaxed">
-              {approachClosing}
+              {t.redesignApproach.closing}
             </p>
           </blockquote>
         </FadeIn>

@@ -1,6 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import { FadeIn } from "@/components/shared/FadeIn";
-import type { BeforeAfterCase, BeforeAfterImage } from "@/data/beforeAfterCases";
+import type {
+  BeforeAfterCase,
+  BeforeAfterImage,
+} from "@/data/beforeAfterCases";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 interface CaseCompareCardProps {
   caseItem: BeforeAfterCase;
@@ -39,46 +45,50 @@ function CaseImage({ image, alt }: { image: BeforeAfterImage; alt: string }) {
 }
 
 export function CaseCompareCard({ caseItem, index }: CaseCompareCardProps) {
+  const { t } = useLanguage();
+  const copy = t.beforeAfter.cases[caseItem.id];
+  if (!copy) return null;
+
   return (
     <FadeIn delay={index * 0.06}>
       <article className="flex h-full flex-col rounded-[24px] border border-ink/[0.06] bg-white p-3 transition-shadow duration-300 hover:shadow-soft md:p-3.5">
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex rounded-full border border-ink/5 bg-cream/60 px-2 py-0.5 text-[8px] font-medium tracking-[0.14em] text-ink/40">
-            {caseItem.category}
+            {copy.category}
           </span>
           <h3 className="text-[13px] font-medium tracking-tight text-ink">
-            {caseItem.title}
+            {copy.title}
           </h3>
         </div>
 
         <div className="mt-2.5 grid grid-cols-2 items-start gap-1.5">
           <div>
             <p className="mb-1 text-[8px] font-medium uppercase tracking-[0.16em] text-ink/30">
-              До
+              {t.beforeAfter.before}
             </p>
             <CaseImage
               image={caseItem.before}
-              alt={`${caseItem.title} — до`}
+              alt={t.beforeAfter.beforeAlt(copy.title)}
             />
           </div>
           <div>
             <p className="mb-1 text-[8px] font-medium uppercase tracking-[0.16em] text-ink/30">
-              После
+              {t.beforeAfter.after}
             </p>
             <CaseImage
               image={caseItem.after}
-              alt={`${caseItem.title} — после`}
+              alt={t.beforeAfter.afterAlt(copy.title)}
             />
           </div>
         </div>
 
         <div className="mt-2.5 border-t border-ink/5 pt-2.5">
           <p className="text-[8px] font-medium uppercase tracking-[0.14em] text-ink/30">
-            Что изменилось
+            {t.beforeAfter.changed}
           </p>
 
           <ul className="mt-1.5 space-y-0.5">
-            {caseItem.negatives.map((item) => (
+            {copy.negatives.map((item) => (
               <li
                 key={item}
                 className="flex items-start gap-1.5 text-[10px] leading-snug text-ink/40"
@@ -94,7 +104,7 @@ export function CaseCompareCard({ caseItem, index }: CaseCompareCardProps) {
           </div>
 
           <ul className="space-y-0.5">
-            {caseItem.positives.map((item) => (
+            {copy.positives.map((item) => (
               <li
                 key={item}
                 className="flex items-start gap-1.5 text-[10px] leading-snug text-ink/75"
