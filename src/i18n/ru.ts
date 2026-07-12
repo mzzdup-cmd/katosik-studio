@@ -14,6 +14,7 @@ export const ru: Dictionary = {
     approach: "Подход",
     pricing: "Форматы",
     reviews: "Отзывы",
+    clientPackage: "Пакет клиента",
     telegram: "Связаться в Telegram",
     cta: "Тестовый дизайн",
     switchToZh: "中文",
@@ -468,5 +469,30 @@ export const ru: Dictionary = {
     note: "Отвечаю лично в течение дня.",
     copyWechat: "Скопировать ID",
     copiedWechat: "ID скопирован",
+  },
+  clientPackage: {
+    title: "Пакет клиента",
+    subtitle: "Документы для старта работы: Welcome Book, публичная оферта и актуальный прайс.",
+    sections: {
+      "welcome-book": {
+        emoji: "📘",
+        title: "Welcome Book",
+        description:
+          "Краткое знакомство со студией, процессом работы и тем, чего ожидать от сотрудничества.",
+        pageAlt: (page) => `Welcome Book — страница ${page}`,
+      },
+      "public-offer": {
+        emoji: "📄",
+        title: "Публичная оферта",
+        description: "Юридический документ с условиями оказания услуг KATOSIK STUDIO.",
+        pageAlt: (page) => `Публичная оферта — страница ${page}`,
+      },
+      pricing: {
+        emoji: "💰",
+        title: "Прайс",
+        description: "Актуальные тарифы и форматы сотрудничества со студией.",
+        pageAlt: (page) => `Прайс — страница ${page}`,
+      },
+    },
   },
 };

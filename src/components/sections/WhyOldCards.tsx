@@ -76,7 +76,7 @@ export function WhyOldCards() {
                   key={item}
                   className="flex items-center gap-2.5 text-sm text-ink"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/10 text-[10px] text-accent">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[10px] text-accent">
                     ✓
                   </span>
                   {item}

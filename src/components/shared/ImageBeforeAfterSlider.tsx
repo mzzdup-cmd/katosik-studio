@@ -57,7 +57,7 @@ export function ImageBeforeAfterSlider({
     <div
       ref={containerRef}
       className={cn(
-        "relative mx-auto w-full max-w-[300px] cursor-col-resize select-none overflow-hidden rounded-[20px] bg-white shadow-card",
+        "relative mx-auto w-full max-w-[300px] cursor-col-resize select-none overflow-hidden rounded-[20px] border border-accent/15 bg-white shadow-card",
         className
       )}
       style={{ aspectRatio: `${after.width} / ${after.height}` }}
@@ -112,10 +112,10 @@ export function ImageBeforeAfterSlider({
         </motion.div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 rounded-full bg-black/80 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
         До
       </div>
-      <div className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-medium text-ink backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 rounded-full bg-accent/90 px-2 py-0.5 text-[10px] font-medium text-black backdrop-blur-sm">
         После
       </div>
     </div>

@@ -21,6 +21,7 @@ export function SectionHeading({
         className
       )}
     >
+      <div className="mb-5 h-px w-10 bg-accent" />
       <h2 className="text-3xl font-medium tracking-tight text-ink md:text-5xl md:leading-[1.1]">
         {title}
       </h2>

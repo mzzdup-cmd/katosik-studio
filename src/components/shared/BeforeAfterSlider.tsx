@@ -52,7 +52,7 @@ export function BeforeAfterSlider({
     <div
       ref={containerRef}
       className={cn(
-        "relative aspect-[4/5] w-full cursor-col-resize select-none overflow-hidden rounded-[24px] bg-white shadow-card",
+        "relative aspect-[4/5] w-full cursor-col-resize select-none overflow-hidden rounded-[20px] border border-accent/15 bg-white shadow-card",
         className
       )}
       onPointerDown={handlePointerDown}
@@ -105,10 +105,10 @@ export function BeforeAfterSlider({
       </div>
 
       {/* Labels */}
-      <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-full bg-ink/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-full bg-black/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
         До
       </div>
-      <div className="pointer-events-none absolute bottom-4 right-4 z-20 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-ink backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-4 right-4 z-20 rounded-full bg-accent/90 px-3 py-1 text-xs font-medium text-black backdrop-blur-sm">
         После
       </div>
     </div>

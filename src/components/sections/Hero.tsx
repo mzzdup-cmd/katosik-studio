@@ -10,7 +10,15 @@ export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden bg-cream pt-20">
+    <section className="relative overflow-hidden bg-cream pt-20 lime-grid">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-16 bottom-8 h-56 w-56 rounded-full bg-accent/5 blur-3xl"
+      />
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center md:gap-14 md:px-10 md:py-20 lg:py-24">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -18,7 +26,7 @@ export function Hero() {
           transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
           className="md:py-4"
         >
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-ink/40">
+          <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-accent">
             {t.hero.eyebrow}
           </p>
 

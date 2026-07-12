@@ -17,16 +17,16 @@ export function ContactForm() {
   };
 
   return (
-    <section id="contact" className="bg-ink py-24 md:py-32">
+    <section id="contact" className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-3xl px-6 md:px-10">
         <FadeIn>
           <div className="text-center">
-            <h2 className="text-3xl font-medium tracking-tight text-cream md:text-5xl md:leading-[1.1]">
+            <h2 className="text-3xl font-medium tracking-tight text-ink md:text-5xl md:leading-[1.1]">
               Покажу, как может
               <br />
               выглядеть ваш товар
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-cream/50 md:text-lg">
+            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-ink/50 md:text-lg">
               Отправьте ссылку на товар или фотографии.
               <br />
               Подготовлю концепцию первого слайда.
@@ -35,7 +35,7 @@ export function ContactForm() {
         </FadeIn>
 
         <FadeIn delay={0.15}>
-          <div className="mt-12 rounded-[24px] bg-white p-8 shadow-card md:p-10">
+          <div className="mt-12 rounded-[20px] border border-accent/15 bg-white p-8 shadow-lime md:p-10">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}

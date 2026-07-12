@@ -48,8 +48,8 @@ export function Cases() {
                 className={cn(
                   "rounded-full px-5 py-2 text-sm transition-all duration-300",
                   activeCategory === cat
-                    ? "bg-ink text-cream"
-                    : "bg-white text-ink/50 hover:text-ink"
+                    ? "bg-accent text-black"
+                    : "border border-accent/15 bg-white text-ink/50 hover:border-accent/30 hover:text-ink"
                 )}
               >
                 {cat === "all"
@@ -126,7 +126,7 @@ function CaseCard({
   return (
     <motion.div
       layout
-      className="overflow-hidden rounded-[24px] bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover"
+      className="overflow-hidden rounded-[24px] border border-accent/10 bg-white shadow-card transition-all duration-300 hover:border-accent/25 hover:shadow-card-hover"
     >
       <button
         onClick={onToggle}
@@ -149,7 +149,7 @@ function CaseCard({
             {caseItem.badges.map((badge) => (
               <span
                 key={badge}
-                className="rounded-full border border-ink/[0.06] bg-cream/70 px-2 py-0.5 text-[10px] font-medium text-ink/45"
+                className="rounded-full border border-accent/15 bg-white px-2 py-0.5 text-[10px] font-medium text-ink/45"
               >
                 {t.cases.badges[badge]}
               </span>
@@ -173,7 +173,7 @@ function CaseCard({
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
           >
-            <div className="border-t border-ink/5 px-6 pb-8 pt-6 md:px-8">
+            <div className="border-t border-accent/10 px-6 pb-8 pt-6 md:px-8">
               <div className="grid gap-8 lg:grid-cols-[120px_1fr] lg:gap-10">
                 <div>
                   <p className="mb-3 text-xs font-medium uppercase tracking-wider text-ink/35">

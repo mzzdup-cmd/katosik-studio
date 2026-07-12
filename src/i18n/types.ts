@@ -57,6 +57,7 @@ export interface Dictionary {
     approach: string;
     pricing: string;
     reviews: string;
+    clientPackage: string;
     telegram: string;
     cta: string;
     switchToZh: string;
@@ -154,5 +155,18 @@ export interface Dictionary {
     note: string;
     copyWechat: string;
     copiedWechat: string;
+  };
+  clientPackage: {
+    title: string;
+    subtitle: string;
+    sections: Record<
+      "welcome-book" | "public-offer" | "pricing",
+      {
+        emoji: string;
+        title: string;
+        description: string;
+        pageAlt: (page: number) => string;
+      }
+    >;
   };
 }

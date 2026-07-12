@@ -24,10 +24,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-ink/5 bg-white">
+    <footer className="border-t border-accent/10 bg-white">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 md:px-10 lg:flex-row lg:items-center lg:justify-between">
         <p className="text-sm font-medium tracking-tight text-ink">
-          katosik studio
+          katosik <span className="text-accent">studio</span>
         </p>
 
         <div className="flex flex-wrap gap-8 sm:gap-10">

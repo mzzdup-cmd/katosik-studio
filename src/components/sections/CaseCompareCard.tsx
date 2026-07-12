@@ -51,9 +51,9 @@ export function CaseCompareCard({ caseItem, index }: CaseCompareCardProps) {
 
   return (
     <FadeIn delay={index * 0.06}>
-      <article className="flex h-full flex-col rounded-[24px] border border-ink/[0.06] bg-white p-3 transition-shadow duration-300 hover:shadow-soft md:p-3.5">
+      <article className="flex h-full flex-col rounded-[20px] border border-accent/10 bg-white p-3 transition-all duration-300 hover:border-accent/25 hover:shadow-soft md:p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex rounded-full border border-ink/5 bg-cream/60 px-2 py-0.5 text-[8px] font-medium tracking-[0.14em] text-ink/40">
+          <span className="inline-flex rounded-full border border-accent/20 bg-accent/5 px-2 py-0.5 text-[8px] font-medium tracking-[0.14em] text-accent">
             {copy.category}
           </span>
           <h3 className="text-[13px] font-medium tracking-tight text-ink">

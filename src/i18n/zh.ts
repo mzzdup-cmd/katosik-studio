@@ -14,6 +14,7 @@ export const zh: Dictionary = {
     approach: "方法",
     pricing: "合作方案",
     reviews: "客户评价",
+    clientPackage: "客户资料包",
     telegram: "Telegram 联系",
     cta: "免费试稿",
     switchToZh: "中文",
@@ -433,5 +434,29 @@ export const zh: Dictionary = {
     note: "本人回复，通常当天答复。",
     copyWechat: "复制微信号",
     copiedWechat: "已复制",
+  },
+  clientPackage: {
+    title: "客户资料包",
+    subtitle: "合作启动文档：Welcome Book、公开要约与最新价格表。",
+    sections: {
+      "welcome-book": {
+        emoji: "📘",
+        title: "Welcome Book",
+        description: "了解工作室、工作流程以及合作中可以期待什么。",
+        pageAlt: (page) => `Welcome Book — 第 ${page} 页`,
+      },
+      "public-offer": {
+        emoji: "📄",
+        title: "公开要约",
+        description: "KATOSIK STUDIO 服务条款的法律文件。",
+        pageAlt: (page) => `公开要约 — 第 ${page} 页`,
+      },
+      pricing: {
+        emoji: "💰",
+        title: "价格表",
+        description: "工作室最新套餐与合作形式。",
+        pageAlt: (page) => `价格表 — 第 ${page} 页`,
+      },
+    },
   },
 };

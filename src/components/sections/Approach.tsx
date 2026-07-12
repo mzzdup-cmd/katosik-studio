@@ -24,13 +24,13 @@ export function Approach() {
         <div className="hidden md:block">
           <FadeIn delay={0.1}>
             <div className="relative">
-              <div className="absolute left-0 right-0 top-[2.75rem] h-px bg-ink/8" />
+              <div className="absolute left-0 right-0 top-[2.75rem] h-px bg-accent/15" />
 
               <div className="grid grid-cols-5 gap-6">
                 {steps.map((step, index) => (
                   <div key={step.number} className="relative text-center">
-                    <div className="relative z-10 mx-auto flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full bg-cream">
-                      <span className="text-2xl font-medium tracking-tight text-ink/20">
+                    <div className="relative z-10 mx-auto flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-full border border-accent/20 bg-white">
+                      <span className="text-2xl font-medium tracking-tight text-accent">
                         {step.number}
                       </span>
                     </div>
@@ -58,10 +58,10 @@ export function Approach() {
               <FadeIn key={step.number} delay={index * 0.08}>
                 <div className="relative flex gap-6 pb-10">
                   {index < steps.length - 1 && (
-                    <div className="absolute left-[1.35rem] top-12 bottom-0 w-px bg-ink/8" />
+                    <div className="absolute left-[1.35rem] top-12 bottom-0 w-px bg-accent/15" />
                   )}
-                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream">
-                    <span className="text-sm font-medium text-ink/25">
+                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-white">
+                    <span className="text-sm font-medium text-accent">
                       {step.number}
                     </span>
                   </div>

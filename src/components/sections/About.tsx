@@ -59,7 +59,7 @@ export function About() {
               {t.about.highlights.map((item) => (
                 <div
                   key={item}
-                  className="rounded-[24px] border border-ink/[0.06] bg-cream/50 px-5 py-5 md:px-6 md:py-6"
+                  className="rounded-[20px] border border-accent/10 bg-white/80 px-5 py-5 md:px-6 md:py-6"
                 >
                   <p className="text-sm font-medium leading-snug text-ink md:text-[15px]">
                     {item}

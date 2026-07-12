@@ -12,10 +12,11 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   const navItems = [
-    { label: t.header.cases, href: "#cases" },
-    { label: t.header.approach, href: "#approach" },
-    { label: t.header.pricing, href: "#pricing" },
-    { label: t.header.reviews, href: "#reviews" },
+    { label: t.header.cases, href: "/#cases" },
+    { label: t.header.approach, href: "/#approach" },
+    { label: t.header.pricing, href: "/#pricing" },
+    { label: t.header.reviews, href: "/#reviews" },
+    { label: t.header.clientPackage, href: "/client-package" },
   ];
 
   useEffect(() => {
@@ -32,13 +33,13 @@ export function Header() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         scrolled
-          ? "bg-cream/80 backdrop-blur-xl border-b border-ink/5"
+          ? "bg-cream/90 backdrop-blur-xl border-b border-accent/15"
           : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-20 md:px-10">
-        <a href="#" className="text-sm font-medium tracking-tight text-ink">
-          katosik studio
+        <a href="/" className="text-sm font-medium tracking-tight text-ink">
+          katosik <span className="text-accent">studio</span>
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -46,7 +47,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-ink/50 transition-colors hover:text-ink"
+              className="text-sm text-ink/50 transition-colors hover:text-accent"
             >
               {item.label}
             </a>
@@ -57,7 +58,7 @@ export function Header() {
           <button
             type="button"
             onClick={toggleLocale}
-            className="rounded-full border border-ink/10 px-3 py-1.5 text-xs font-medium text-ink/60 transition-colors hover:border-ink/20 hover:text-ink"
+            className="rounded-full border border-accent/25 px-3 py-1.5 text-xs font-medium text-ink/60 transition-colors hover:border-accent hover:text-accent"
             aria-label={locale === "ru" ? "Switch to Chinese" : "Переключить на русский"}
           >
             {locale === "ru" ? t.header.switchToZh : t.header.switchToRu}

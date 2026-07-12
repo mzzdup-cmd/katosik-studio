@@ -37,7 +37,7 @@ function ApproachCaseBlock({
             <span className="shrink-0 select-none pt-1 text-[3rem] font-medium leading-none tracking-tighter text-ink/[0.14] md:pt-2 md:text-[5rem] lg:text-[6.5rem]">
               {caseItem.number}
             </span>
-            <div className="min-w-0 flex-1 overflow-hidden rounded-[28px] border border-ink/[0.06] shadow-soft md:rounded-[32px]">
+            <div className="min-w-0 flex-1 overflow-hidden rounded-[28px] border border-accent/10 shadow-soft md:rounded-[32px]">
               <Image
                 src={caseItem.imageSrc}
                 alt={copy.imageAlt}
@@ -104,7 +104,7 @@ export function RedesignApproach() {
         </div>
 
         <FadeIn delay={0.2}>
-          <blockquote className="mx-auto mt-24 max-w-3xl border-t border-ink/8 pt-12 text-center md:mt-32 md:pt-16">
+          <blockquote className="mx-auto mt-24 max-w-3xl border-t border-accent/15 pt-12 text-center md:mt-32 md:pt-16">
             <p className="text-lg font-medium leading-relaxed tracking-tight text-ink md:text-xl md:leading-relaxed">
               {t.redesignApproach.closing}
             </p>

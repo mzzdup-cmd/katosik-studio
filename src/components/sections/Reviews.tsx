@@ -29,7 +29,7 @@ export function Reviews() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <div className="mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-ink/[0.06] bg-white px-5 py-2.5 shadow-soft md:mt-10">
+          <div className="mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-accent/20 bg-white px-5 py-2.5 shadow-lime md:mt-10">
             <span className="text-sm tracking-wider text-accent">★★★★★</span>
             <span className="text-sm font-medium text-ink">{t.reviews.rating}</span>
             <span className="text-sm text-ink/35">{t.reviews.ratingLabel}</span>
@@ -39,7 +39,7 @@ export function Reviews() {
         <div className="mt-10 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {t.reviews.items.map((review, index) => (
             <FadeIn key={`${review.author}-${index}`} delay={0.12 + index * 0.06}>
-              <article className="flex h-full flex-col rounded-[24px] border border-ink/[0.06] bg-white p-6 md:p-7">
+              <article className="flex h-full flex-col rounded-[20px] border border-accent/10 bg-white p-6 md:p-7">
                 <Stars label={t.reviews.starsAria} />
                 <blockquote className="mt-5 flex-1 text-sm leading-relaxed text-ink/65 md:text-[15px] md:leading-relaxed">
                   {review.text}
