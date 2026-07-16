@@ -22,23 +22,22 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+function readStoredLocale(): Locale {
+  if (typeof window === "undefined") {
+    return "ru";
+  }
+
+  const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
+  return saved === "ru" || saved === "zh" ? saved : "ru";
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("ru");
-  const [ready, setReady] = useState(false);
+  const [locale, setLocaleState] = useState<Locale>(readStoredLocale);
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
-    if (saved === "ru" || saved === "zh") {
-      setLocaleState(saved);
-    }
-    setReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!ready) return;
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "ru";
     localStorage.setItem(STORAGE_KEY, locale);
-  }, [locale, ready]);
+  }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);

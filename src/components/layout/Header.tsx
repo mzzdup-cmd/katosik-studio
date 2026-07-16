@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -123,12 +124,12 @@ export function Header() {
         )}
       >
         <div className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 md:h-[4.75rem] md:px-10">
-          <a
+          <Link
             href="/"
             className="text-[15px] font-semibold tracking-tight text-[#FFFFFF]"
           >
             katosik <span className="text-accent">studio</span>
-          </a>
+          </Link>
 
           <nav className="hidden items-center justify-center gap-9 lg:flex">
             {PUBLIC_NAV.map((item) => {
