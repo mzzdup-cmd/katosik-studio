@@ -1,7 +1,35 @@
 import { NextResponse } from "next/server";
 import { getTelegramConfig } from "@/config/env";
-import { parseLeadPayload } from "@/lib/leads";
+import { createCrmLead, isCrmLeadsAvailable } from "@/lib/crm/leads";
+import { notifyOwnerAboutLead } from "@/lib/crm/notifications";
+import { parseLeadPayload, type LeadPayload } from "@/lib/leads";
 import { sendLeadToTelegram } from "@/lib/telegram";
+
+async function createLeadInExternalCrm(data: LeadPayload) {
+  const crmUrl = process.env.CRM_LEADS_API_URL?.trim();
+  const apiSecret = process.env.LEADS_API_SECRET?.trim();
+
+  if (!crmUrl) {
+    return null;
+  }
+
+  const response = await fetch(crmUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(apiSecret ? { "x-api-key": apiSecret } : {}),
+    },
+    body: JSON.stringify(data),
+  });
+
+  const payload = (await response.json()) as { ok?: boolean; id?: string; error?: string };
+
+  if (!response.ok) {
+    throw new Error(payload.error ?? "CRM request failed");
+  }
+
+  return payload;
+}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -22,16 +50,54 @@ export async function POST(request: Request) {
   }
 
   const telegramConfig = getTelegramConfig();
+  const externalCrmUrl = process.env.CRM_LEADS_API_URL?.trim();
 
-  if (!telegramConfig) {
-    return NextResponse.json(
-      { error: "Отправка заявок временно недоступна" },
-      { status: 503 }
-    );
+  if (externalCrmUrl) {
+    try {
+      const result = await createLeadInExternalCrm(parsed.data);
+
+      if (telegramConfig) {
+        await sendLeadToTelegram(parsed.data, telegramConfig);
+      }
+
+      return NextResponse.json({ ok: true, id: result?.id });
+    } catch {
+      return NextResponse.json(
+        { error: "Не удалось отправить заявку" },
+        { status: 502 }
+      );
+    }
+  }
+
+  if (!isCrmLeadsAvailable()) {
+    if (!telegramConfig) {
+      return NextResponse.json(
+        { error: "Отправка заявок временно недоступна" },
+        { status: 503 }
+      );
+    }
+
+    try {
+      await sendLeadToTelegram(parsed.data, telegramConfig);
+    } catch {
+      return NextResponse.json(
+        { error: "Не удалось отправить заявку" },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({ ok: true });
   }
 
   try {
-    await sendLeadToTelegram(parsed.data, telegramConfig);
+    const lead = await createCrmLead({
+      source: "landing",
+      answers: parsed.data,
+    });
+
+    if (telegramConfig) {
+      await notifyOwnerAboutLead(lead);
+    }
   } catch {
     return NextResponse.json(
       { error: "Не удалось отправить заявку" },

@@ -5,11 +5,15 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  QUIZ_BUSINESS_OPTIONS,
+  QUIZ_CONCERNS_BY_BUSINESS,
+  QUIZ_TOTAL_STEPS,
+} from "@/config/quiz-questions";
 import { QUIZ_SECTION_ID } from "@/config/quiz";
 import { cn } from "@/lib/utils";
+import type { BusinessType } from "@/lib/crm/types";
 import { V2_DURATION, v2FadeInView, v2StepTransition } from "./motion";
-
-type BusinessType = "marketplace" | "online" | "offline";
 
 type Answers = {
   business: BusinessType | null;
@@ -20,34 +24,11 @@ type Answers = {
   contactTelegram: string;
 };
 
-const TOTAL_STEPS = 5;
+const businessOptions = QUIZ_BUSINESS_OPTIONS;
+const concernsByBusiness = QUIZ_CONCERNS_BY_BUSINESS;
+const TOTAL_STEPS = QUIZ_TOTAL_STEPS;
 
-const businessOptions: { id: BusinessType; label: string }[] = [
-  { id: "marketplace", label: "Продавец на маркетплейсе" },
-  { id: "online", label: "Онлайн-бизнес" },
-  { id: "offline", label: "Оффлайн-бизнес" },
-];
-
-const concernsByBusiness: Record<BusinessType, string[]> = {
-  marketplace: [
-    "Нет продаж",
-    "Мало заказов",
-    "Низкая конверсия",
-    "Не понимаю что делать дальше",
-  ],
-  online: [
-    "Мало заявок",
-    "Нет системы",
-    "Нет Telegram",
-    "Хочу внедрить AI",
-  ],
-  offline: [
-    "Мало клиентов",
-    "Плохие отзывы",
-    "Нет сайта",
-    "Нет Telegram",
-  ],
-};
+const quizHighlights = ["2 минуты", "Бесплатно", "Без звонков"];
 
 function OptionButton({
   label,
@@ -73,8 +54,6 @@ function OptionButton({
     </button>
   );
 }
-
-const quizHighlights = ["2 минуты", "Бесплатно", "Без звонков"];
 
 export function BusinessQuickCheck() {
   const router = useRouter();
