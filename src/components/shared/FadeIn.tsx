@@ -21,7 +21,7 @@ export function FadeIn({
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   const directionOffset = {
-    up: { y: 32, x: 0 },
+    up: { y: 20, x: 0 },
     down: { y: -32, x: 0 },
     left: { y: 0, x: 32 },
     right: { y: 0, x: -32 },
@@ -41,7 +41,7 @@ export function FadeIn({
           : { opacity: 0, ...directionOffset[direction] }
       }
       transition={{
-        duration: 0.7,
+        duration: 0.6,
         delay,
         ease: [0.21, 0.47, 0.32, 0.98],
       }}
