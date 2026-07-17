@@ -17,7 +17,12 @@ async function createLeadInExternalCrm(data: LeadPayload) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(apiSecret ? { "x-api-key": apiSecret } : {}),
+      ...(apiSecret
+        ? {
+            "x-api-key": apiSecret,
+            authorization: `Bearer ${apiSecret}`,
+          }
+        : {}),
     },
     body: JSON.stringify(data),
   });
