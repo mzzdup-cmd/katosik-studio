@@ -27,9 +27,27 @@ async function createLeadInExternalCrm(data: LeadPayload) {
     body: JSON.stringify(data),
   });
 
-  const payload = (await response.json()) as { ok?: boolean; id?: string; error?: string };
+  const rawBody = await response.text();
+  let payload: { ok?: boolean; id?: string; error?: string } = {};
+
+  try {
+    payload = JSON.parse(rawBody) as { ok?: boolean; id?: string; error?: string };
+  } catch {
+    console.error("External CRM returned non-JSON response", {
+      crmUrl,
+      status: response.status,
+      body: rawBody.slice(0, 500),
+    });
+    throw new Error("CRM returned non-JSON response");
+  }
 
   if (!response.ok) {
+    console.error("External CRM request failed", {
+      crmUrl,
+      status: response.status,
+      error: payload.error,
+      hasApiSecret: Boolean(apiSecret),
+    });
     throw new Error(payload.error ?? "CRM request failed");
   }
 
