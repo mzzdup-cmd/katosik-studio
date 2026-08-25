@@ -136,3 +136,20 @@ html[lang="zh-CN"] body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(200, 255, 0, 0.32);
 }
+
+.legal-content,
+.legal-content * {
+  overflow-wrap: anywhere;
+}
+
+/* The legacy theme remaps Tailwind's `white` token to a dark surface. Keep
+   standard white semantics inside the repositioned public and legal pages. */
+.katosik-public .text-white,
+.katosik-legal .text-white {
+  color: #ffffff;
+}
+
+.katosik-public .bg-white,
+.katosik-legal .bg-white {
+  background-color: #ffffff;
+}

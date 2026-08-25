@@ -10,6 +10,10 @@ export type LeadAnswers = {
   hasWebsite: YesNo;
   hasTelegram: YesNo;
   contactTelegram: string;
+  requestType?: "audit";
+  companyName?: string;
+  yandexMapsUrl?: string;
+  contact?: string;
 };
 
 export type CrmLead = {

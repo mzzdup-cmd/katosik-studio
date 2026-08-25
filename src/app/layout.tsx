@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Noto_Sans_SC } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { DocumentMeta } from "@/components/providers/DocumentMeta";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,14 +16,21 @@ const notoSansSC = Noto_Sans_SC({
 });
 
 export const metadata: Metadata = {
-  title: "katosik studio — Превращаем хаос в систему",
-  description:
-    "Мы анализируем процессы компании, находим точки роста и создаём систему, которая помогает бизнесу работать быстрее, эффективнее и прибыльнее.",
+  metadataBase: new URL(SITE_URL),
+  title: "KATOSIK STUDIO — цифровая упаковка офлайн-бизнеса",
+  description: "Яндекс Карты, 2ГИС, Telegram, MAX и AI для офлайн-бизнеса. Бесплатный аудит, обучение KATOSIK AI и оформление под ключ.",
   openGraph: {
-    title: "katosik studio — Превращаем хаос в систему",
-    description:
-      "Мы анализируем процессы компании, находим точки роста и создаём систему, которая помогает бизнесу работать быстрее, эффективнее и прибыльнее.",
+    title: "KATOSIK STUDIO — цифровая упаковка офлайн-бизнеса",
+    description: "Яндекс Карты, 2ГИС, Telegram, MAX и AI для офлайн-бизнеса. Бесплатный аудит, обучение KATOSIK AI и оформление под ключ.",
+    url: SITE_URL,
+    siteName: "KATOSIK STUDIO",
+    locale: "ru_RU",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KATOSIK STUDIO — цифровая упаковка офлайн-бизнеса",
+    description: "Яндекс Карты, 2ГИС, Telegram, MAX и AI для офлайн-бизнеса.",
   },
 };
 
@@ -39,7 +46,6 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-cream text-ink">
         <AppProviders>
-          <DocumentMeta />
           {children}
         </AppProviders>
       </body>

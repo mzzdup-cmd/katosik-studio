@@ -1,21 +1,23 @@
-import { QUIZ_HREF } from "@/config/quiz";
-
 export const PUBLIC_SECTIONS = {
-  directions: "directions",
-  quiz: "quiz",
+  audience: "audience",
+  audit: "audit",
   problems: "problems",
-  process: "process",
-  cases: "cases",
+  education: "education",
+  turnkey: "turnkey",
+  landing: "landing",
+  concept: "concept",
   about: "about",
+  faq: "faq",
   contacts: "contacts",
 } as const;
 
 export const PUBLIC_NAV = [
   { label: "Главная", href: "/" },
-  { label: "Возможности", href: `/#${PUBLIC_SECTIONS.directions}` },
-  { label: "Кейсы", href: `/#${PUBLIC_SECTIONS.cases}` },
-  { label: "О нас", href: `/#${PUBLIC_SECTIONS.about}` },
-  { label: "Контакты", href: `/#${PUBLIC_SECTIONS.contacts}` },
+  { label: "Аудит", href: `/#${PUBLIC_SECTIONS.audit}` },
+  { label: "Обучение", href: `/#${PUBLIC_SECTIONS.education}` },
+  { label: "Под ключ", href: `/#${PUBLIC_SECTIONS.turnkey}` },
+  { label: "Лендинг", href: `/#${PUBLIC_SECTIONS.landing}` },
+  { label: "О студии", href: `/#${PUBLIC_SECTIONS.about}` },
 ] as const;
 
-export const QUIZ_CTA_HREF = QUIZ_HREF;
+export const AUDIT_CTA_HREF = `/#${PUBLIC_SECTIONS.audit}`;

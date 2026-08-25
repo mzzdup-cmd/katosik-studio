@@ -1,364 +1,119 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { FormEvent, useState } from "react";
+import { Check, CheckCircle2, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  QUIZ_BUSINESS_OPTIONS,
-  QUIZ_CONCERNS_BY_BUSINESS,
-  QUIZ_TOTAL_STEPS,
-} from "@/config/quiz-questions";
-import { QUIZ_SECTION_ID } from "@/config/quiz";
-import { cn } from "@/lib/utils";
-import type { BusinessType } from "@/lib/crm/types";
-import { V2_DURATION, v2FadeInView, v2StepTransition } from "./motion";
+import { Label } from "@/components/ui/label";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { PUBLIC_SECTIONS } from "@/config/public-nav";
 
-type Answers = {
-  business: BusinessType | null;
-  businessLabel: string | null;
-  concern: string | null;
-  hasWebsite: "yes" | "no" | null;
-  hasTelegram: "yes" | "no" | null;
-  contactTelegram: string;
-};
+const checks = ["Основная информация", "Фотографии", "Услуги / товары", "Отзывы и репутация", "Путь клиента до обращения"];
+const results = ["Общая оценка", "Оценки основных блоков", "Главная точка роста", "Три приоритетных изменения", "Варианты дальнейшего внедрения"];
 
-const businessOptions = QUIZ_BUSINESS_OPTIONS;
-const concernsByBusiness = QUIZ_CONCERNS_BY_BUSINESS;
-const TOTAL_STEPS = QUIZ_TOTAL_STEPS;
-
-const quizHighlights = ["2 минуты", "Бесплатно", "Без звонков"];
-
-function OptionButton({
-  label,
-  selected,
-  onClick,
-}: {
-  label: string;
-  selected?: boolean;
-  onClick: () => void;
-}) {
+function AuditPreview() {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "w-full rounded-[16px] border px-5 py-4 text-left text-[15px] font-medium transition-all duration-300",
-        selected
-          ? "border-accent bg-accent/10 text-text-primary shadow-lime"
-          : "border-black/[0.06] bg-surface-light text-text-primary hover:border-black/[0.12] hover:bg-surface-white"
-      )}
-    >
-      {label}
-    </button>
+    <div className="relative mx-auto h-[330px] max-w-[420px] md:h-[390px]" aria-label="Превью трёхстраничного PDF-аудита">
+      {[2, 1, 0].map((page) => (
+        <div
+          key={page}
+          className="absolute inset-x-0 mx-auto h-[310px] w-[76%] rounded-[18px] border border-black/10 bg-white p-6 shadow-[0_25px_60px_-28px_rgba(0,0,0,.35)] md:h-[360px]"
+          style={{ transform: `translate(${page * 18}px, ${page * 14}px) rotate(${page * 2 - 2}deg)`, zIndex: 3 - page }}
+        >
+          <div className="flex items-center justify-between"><span className="text-[10px] font-semibold tracking-wider">KATOSIK STUDIO</span><FileText className="h-4 w-4" /></div>
+          <p className="mt-8 text-xs text-text-subtle">ЭКСПРЕСС-АУДИТ</p>
+          <p className="mt-2 text-xl font-medium">Карточка бизнеса</p>
+          <div className="mt-8 flex items-end gap-3"><span className="text-5xl font-medium">7.4</span><span className="pb-1 text-sm text-text-muted">из 10</span></div>
+          <div className="mt-8 space-y-3">{[82, 64, 74].map((width) => <div key={width} className="h-2 rounded-full bg-[#ececec]"><div className="h-full rounded-full bg-accent" style={{ width: `${width}%` }} /></div>)}</div>
+          <p className="mt-8 text-[10px] text-text-subtle">Демонстрационный вид отчёта</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
 export function BusinessQuickCheck() {
-  const router = useRouter();
-  const [step, setStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [answers, setAnswers] = useState<Answers>({
-    business: null,
-    businessLabel: null,
-    concern: null,
-    hasWebsite: null,
-    hasTelegram: null,
-    contactTelegram: "",
-  });
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const concernOptions = useMemo(() => {
-    if (!answers.business) return [];
-    return concernsByBusiness[answers.business];
-  }, [answers.business]);
-
-  const canSubmit = answers.contactTelegram.trim().length > 0;
-  const progress = ((step + 1) / TOTAL_STEPS) * 100;
-
-  const goNext = () => setStep((current) => Math.min(current + 1, TOTAL_STEPS - 1));
-  const goBack = () => setStep((current) => Math.max(current - 1, 0));
-
-  const handleBusinessSelect = (id: BusinessType, label: string) => {
-    setAnswers((prev) => ({
-      ...prev,
-      business: id,
-      businessLabel: label,
-      concern: null,
-    }));
-    setTimeout(goNext, 180);
-  };
-
-  const handleConcernSelect = (concern: string) => {
-    setAnswers((prev) => ({ ...prev, concern }));
-    setTimeout(goNext, 180);
-  };
-
-  const handleYesNo = (
-    field: "hasWebsite" | "hasTelegram",
-    value: "yes" | "no"
-  ) => {
-    setAnswers((prev) => ({ ...prev, [field]: value }));
-    setTimeout(goNext, 180);
-  };
-
-  const handleSubmit = async () => {
-    if (!canSubmit || isSubmitting) return;
-    if (
-      !answers.business ||
-      !answers.businessLabel ||
-      !answers.concern ||
-      !answers.hasWebsite ||
-      !answers.hasTelegram
-    ) {
-      return;
-    }
-
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     setIsSubmitting(true);
-    setSubmitError(null);
+    setError(null);
 
     try {
       const response = await fetch("/api/v1/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          business: answers.business,
-          businessLabel: answers.businessLabel,
-          concern: answers.concern,
-          hasWebsite: answers.hasWebsite,
-          hasTelegram: answers.hasTelegram,
-          contactTelegram: answers.contactTelegram.trim(),
+          companyName: formData.get("companyName"),
+          yandexMapsUrl: formData.get("yandexMapsUrl"),
+          contact: formData.get("contact"),
+          consent: formData.get("consent") === "on",
         }),
       });
-
-      const data = (await response.json()) as { error?: string };
-
+      const payload = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setSubmitError(data.error ?? "Не удалось отправить заявку");
+        setError(payload.error ?? "Не удалось отправить заявку");
         return;
       }
-
-      router.push("/spasibo");
+      form.reset();
+      setSuccess(true);
     } catch {
-      setSubmitError("Не удалось отправить заявку");
+      setError("Не удалось отправить заявку. Попробуйте ещё раз позже.");
     } finally {
       setIsSubmitting(false);
     }
-  };
+  }
 
   return (
-    <section
-      id={QUIZ_SECTION_ID}
-      data-header-theme="dark"
-      className="v2-section-py scroll-mt-20 bg-[#090909] md:scroll-mt-24"
-    >
+    <section id={PUBLIC_SECTIONS.audit} className="v2-section-py scroll-mt-20 bg-surface-light md:scroll-mt-24">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <motion.div
-          {...v2FadeInView(0)}
-          className="mx-auto mb-12 max-w-2xl text-center md:mb-16"
-        >
-          <div className="mx-auto mb-6 inline-flex rounded-full border border-accent/25 bg-accent/10 px-4 py-1.5">
-            <span className="text-xs font-medium tracking-wide text-accent">
-              Мини-диагностика
-            </span>
-          </div>
-          <h2 className="text-3xl font-medium tracking-tight text-[#FFFFFF] md:text-4xl md:leading-[1.12] lg:text-[2.75rem]">
-            Получите персональный план развития бизнеса
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#C8C8C8] md:text-lg">
-            Ответьте всего на несколько вопросов — мы покажем, с чего стоит
-            начать именно вашему бизнесу.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-            {quizHighlights.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-[#333333] bg-[#141414] px-3 py-1 text-xs font-medium text-[#C8C8C8]"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          {...v2FadeInView(0.08)}
-          className="v2-card mx-auto max-w-[900px] overflow-hidden border-accent/15 p-8 ring-1 ring-accent/20 md:p-12 lg:p-14"
-          style={{
-            boxShadow:
-              "0 40px 88px -32px rgba(0,0,0,0.55), 0 0 0 1px rgba(200,255,0,0.12)",
-          }}
-        >
-          <div className="mb-10">
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <p className="text-sm font-medium text-text-primary">
-                Шаг {step + 1} из {TOTAL_STEPS}
-              </p>
-              <p className="text-xs font-medium text-accent">{Math.round(progress)}%</p>
+        <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+          <FadeIn>
+            <div>
+              <span className="v2-badge !text-[#111]">ГЛАВНЫЙ СТАРТ</span>
+              <h2 className="mt-6 text-3xl font-medium tracking-tight text-text-primary md:text-5xl">Бесплатный экспресс-аудит вашей карточки</h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-text-muted md:text-lg">Посмотрю, как сейчас выглядит ваш бизнес в Яндекс Картах, и покажу основные точки, которые можно улучшить.</p>
+              <AuditPreview />
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
-              <motion.div
-                className="h-full rounded-full bg-accent"
-                initial={false}
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: V2_DURATION }}
-              />
+          </FadeIn>
+
+          <FadeIn delay={.08}>
+            <div className="v2-card p-6 md:p-9">
+              <div className="grid gap-7 sm:grid-cols-2">
+                <div><p className="text-sm font-semibold text-text-primary">Что проверяется</p><ul className="mt-4 space-y-2.5">{checks.map((item) => <li key={item} className="flex gap-2 text-sm text-text-muted"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{item}</li>)}</ul></div>
+                <div><p className="text-sm font-semibold text-text-primary">Что вы получите</p><ul className="mt-4 space-y-2.5">{results.map((item) => <li key={item} className="flex gap-2 text-sm text-text-muted"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{item}</li>)}</ul></div>
+              </div>
+
+              {success ? (
+                <div className="mt-9 rounded-[18px] border border-accent/40 bg-accent/10 p-7 text-center" role="status">
+                  <CheckCircle2 className="mx-auto h-9 w-9 text-[#6f8f00]" />
+                  <h3 className="mt-4 text-xl font-medium text-text-primary">Заявка отправлена</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">Я получила данные и свяжусь с вами по указанному контакту.</p>
+                  <button type="button" className="mt-5 text-sm font-medium underline underline-offset-4" onClick={() => setSuccess(false)}>Отправить ещё одну карточку</button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="mt-9 space-y-5">
+                  <div className="space-y-2"><Label htmlFor="companyName" className="text-text-primary">Название компании</Label><Input id="companyName" name="companyName" required minLength={2} className="bg-surface-light text-text-primary" /></div>
+                  <div className="space-y-2"><Label htmlFor="yandexMapsUrl" className="text-text-primary">Ссылка на Яндекс Карты</Label><Input id="yandexMapsUrl" name="yandexMapsUrl" type="url" inputMode="url" required placeholder="https://yandex.ru/maps/..." className="bg-surface-light text-text-primary" /></div>
+                  <div className="space-y-2"><Label htmlFor="contact" className="text-text-primary">Telegram или телефон</Label><Input id="contact" name="contact" required minLength={5} placeholder="@username или +7..." className="bg-surface-light text-text-primary" /></div>
+                  <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-text-muted">
+                    <input name="consent" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#111]" />
+                    <span>Я согласен(на) с обработкой персональных данных и <Link href="/privacy" target="_blank" className="font-medium text-text-primary underline underline-offset-2">Политикой конфиденциальности</Link></span>
+                  </label>
+                  <Button type="submit" size="lg" disabled={isSubmitting} className="h-13 w-full rounded-[14px]">{isSubmitting ? "Отправка…" : "Отправить на аудит"}</Button>
+                  {error && <p className="text-center text-sm text-red-600" role="alert">{error}</p>}
+                </form>
+              )}
             </div>
-          </div>
-
-          <div className="min-h-[280px] md:min-h-[300px]">
-            <AnimatePresence mode="wait">
-              {step === 0 && (
-                <motion.div key="step-0" {...v2StepTransition} className="space-y-5">
-                  <h3 className="text-xl font-medium tracking-tight text-text-primary md:text-2xl">
-                    Какой у вас бизнес?
-                  </h3>
-                  <div className="space-y-3">
-                    {businessOptions.map((option) => (
-                      <OptionButton
-                        key={option.id}
-                        label={option.label}
-                        selected={answers.business === option.id}
-                        onClick={() => handleBusinessSelect(option.id, option.label)}
-                      />
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 1 && answers.business && (
-                <motion.div key="step-1" {...v2StepTransition} className="space-y-5">
-                  <h3 className="text-xl font-medium tracking-tight text-text-primary md:text-2xl">
-                    Что сейчас беспокоит больше всего?
-                  </h3>
-                  <div className="space-y-3">
-                    {concernOptions.map((option) => (
-                      <OptionButton
-                        key={option}
-                        label={option}
-                        selected={answers.concern === option}
-                        onClick={() => handleConcernSelect(option)}
-                      />
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 2 && (
-                <motion.div key="step-2" {...v2StepTransition} className="space-y-5">
-                  <h3 className="text-xl font-medium tracking-tight text-text-primary md:text-2xl">
-                    Есть ли сайт?
-                  </h3>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <OptionButton
-                      label="Да"
-                      selected={answers.hasWebsite === "yes"}
-                      onClick={() => handleYesNo("hasWebsite", "yes")}
-                    />
-                    <OptionButton
-                      label="Нет"
-                      selected={answers.hasWebsite === "no"}
-                      onClick={() => handleYesNo("hasWebsite", "no")}
-                    />
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 3 && (
-                <motion.div key="step-3" {...v2StepTransition} className="space-y-5">
-                  <h3 className="text-xl font-medium tracking-tight text-text-primary md:text-2xl">
-                    Есть ли Telegram?
-                  </h3>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <OptionButton
-                      label="Да"
-                      selected={answers.hasTelegram === "yes"}
-                      onClick={() => handleYesNo("hasTelegram", "yes")}
-                    />
-                    <OptionButton
-                      label="Нет"
-                      selected={answers.hasTelegram === "no"}
-                      onClick={() => handleYesNo("hasTelegram", "no")}
-                    />
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 4 && (
-                <motion.div key="step-4" {...v2StepTransition} className="space-y-5">
-                  <h3 className="text-xl font-medium tracking-tight text-text-primary md:text-2xl">
-                    Как с вами связаться?
-                  </h3>
-                  <div className="space-y-2.5">
-                    <label
-                      htmlFor="contact-telegram"
-                      className="text-sm font-medium text-text-muted"
-                    >
-                      Telegram
-                    </label>
-                    <Input
-                      id="contact-telegram"
-                      type="text"
-                      placeholder="@username"
-                      value={answers.contactTelegram}
-                      onChange={(event) =>
-                        setAnswers((prev) => ({
-                          ...prev,
-                          contactTelegram: event.target.value,
-                        }))
-                      }
-                      className="h-14 rounded-[16px] border-black/[0.08] bg-surface-light text-base text-text-primary placeholder:text-[#999999] focus-visible:border-accent/40 focus-visible:ring-accent/25"
-                    />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div className="mt-8 flex items-center justify-between gap-4 border-t border-black/[0.06] pt-8">
-            <button
-              type="button"
-              onClick={goBack}
-              disabled={step === 0}
-              className={cn(
-                "text-sm font-medium transition-colors",
-                step === 0
-                  ? "cursor-not-allowed text-[#BBBBBB]"
-                  : "text-text-muted hover:text-text-primary"
-              )}
-            >
-              Назад
-            </button>
-
-            {step === 4 ? (
-              <Button
-                type="button"
-                variant="default"
-                size="lg"
-                disabled={!canSubmit || isSubmitting}
-                onClick={handleSubmit}
-                className="h-16 min-w-[280px] rounded-[16px] px-10 text-base font-medium shadow-lime"
-              >
-                {isSubmitting ? "Отправка…" : "Получить персональный план"}
-              </Button>
-            ) : (
-              <p className="text-xs text-text-muted md:text-sm">
-                Диагностика бесплатна и занимает менее двух минут.
-              </p>
-            )}
-          </div>
-
-          {step === 4 && submitError && (
-            <p className="mt-4 text-center text-sm text-red-600">{submitError}</p>
-          )}
-
-          {step === 4 && !submitError && (
-            <p className="mt-4 text-center text-xs text-text-muted md:text-sm">
-              Диагностика бесплатна и занимает менее двух минут.
-            </p>
-          )}
-        </motion.div>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );

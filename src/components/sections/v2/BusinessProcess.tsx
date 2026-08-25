@@ -1,114 +1,20 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Bot,
-  ClipboardList,
-  Rocket,
-  Search,
-  Settings2,
-} from "lucide-react";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Button } from "@/components/ui/button";
 import { PUBLIC_SECTIONS } from "@/config/public-nav";
-import { cn } from "@/lib/utils";
-import { V2_DURATION, V2_EASE } from "./motion";
+import { TELEGRAM_URL } from "@/lib/site";
 
-const steps = [
-  {
-    icon: Search,
-    title: "Диагностика",
-    step: "01",
-    description: "Анализируем текущую ситуацию.",
-  },
-  {
-    icon: ClipboardList,
-    title: "План развития",
-    step: "02",
-    description: "Готовим план развития.",
-  },
-  {
-    icon: Settings2,
-    title: "Внедрение",
-    step: "03",
-    description: "Внедряем изменения.",
-  },
-  {
-    icon: Bot,
-    title: "Автоматизация",
-    step: "04",
-    description: "Автоматизируем рутинные процессы.",
-  },
-  {
-    icon: Rocket,
-    title: "Рост бизнеса",
-    step: "05",
-    description: "Масштабируем результат.",
-  },
-];
-
-function ProcessStep({
-  icon: Icon,
-  title,
-  step,
-  description,
-  index,
-}: {
-  icon: typeof Search;
-  title: string;
-  step: string;
-  description: string;
-  index: number;
-}) {
-  return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ duration: V2_DURATION, ease: V2_EASE }}
-      className={cn(
-        "v2-card v2-card-hover relative flex flex-col p-8 md:p-10",
-        index < steps.length - 1 &&
-          "lg:after:absolute lg:after:top-1/2 lg:after:-right-4 lg:after:hidden lg:after:h-px lg:after:w-8 lg:after:-translate-y-1/2 lg:after:bg-black/[0.08] xl:after:block"
-      )}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex h-11 w-11 items-center justify-center rounded-[16px] border border-black/[0.06] bg-surface-light">
-          <Icon className="h-5 w-5 text-accent" strokeWidth={1.5} />
-        </div>
-        <span className="text-xs font-medium tracking-wider text-text-subtle">
-          {step}
-        </span>
-      </div>
-      <h3 className="mt-8 text-lg font-medium tracking-tight text-text-primary md:text-xl">
-        {title}
-      </h3>
-      <p className="mt-3 text-sm leading-relaxed text-text-muted">{description}</p>
-    </motion.div>
-  );
-}
+const steps = ["Анализ текущих площадок", "Сбор материалов", "Оформление", "Согласование", "Передача системы и KATOSIK AI"];
 
 export function BusinessProcess() {
   return (
-    <section
-      id={PUBLIC_SECTIONS.process}
-      data-header-theme="light"
-      className="v2-section-py scroll-mt-20 bg-surface-white md:scroll-mt-24"
-    >
+    <section id={PUBLIC_SECTIONS.turnkey} className="v2-section-py scroll-mt-20 bg-white md:scroll-mt-24">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <FadeIn>
-          <SectionHeading
-            title="Как проходит работа"
-            subtitle="Пять последовательных шагов — от диагностики до устойчивого роста."
-            className="[&_h2]:text-text-primary [&_p]:max-w-2xl [&_p]:text-text-muted"
-          />
-        </FadeIn>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-          {steps.map((item, index) => (
-            <FadeIn key={item.title} delay={index * 0.06}>
-              <ProcessStep {...item} index={index} />
-            </FadeIn>
-          ))}
-        </div>
+        <FadeIn><SectionHeading title="Оформление под ключ" subtitle="Если нет времени или желания заниматься первоначальной настройкой, я могу выполнить её за вас." /></FadeIn>
+        <div className="grid gap-4 md:grid-cols-5">{steps.map((step, index) => <FadeIn key={step} delay={index * .05}><article className="v2-card h-full p-6"><span className="text-xs font-semibold text-accent">0{index + 1}</span><h3 className="mt-8 text-lg font-medium leading-snug text-text-primary">{step}</h3></article></FadeIn>)}</div>
+        <FadeIn><div className="mt-10 flex flex-col gap-8 rounded-[22px] bg-[#111] p-7 text-white md:flex-row md:items-center md:justify-between md:p-9"><div><p className="text-3xl font-medium text-accent">от 25 990 ₽</p><p className="mt-3 text-sm text-[#aaa]">5–14 дней · до 3 раундов правок · цена зависит от объёма работ</p></div><Button size="lg" className="rounded-[14px]" asChild><a href={TELEGRAM_URL} target="_blank" rel="noreferrer">Обсудить оформление</a></Button></div></FadeIn>
       </div>
     </section>
   );

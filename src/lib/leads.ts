@@ -1,28 +1,35 @@
-export type BusinessType = "marketplace" | "online" | "offline";
-export type YesNo = "yes" | "no";
+import type { LeadAnswers } from "@/lib/crm/types";
 
-export type LeadPayload = {
-  business: BusinessType;
-  businessLabel: string;
-  concern: string;
-  hasWebsite: YesNo;
-  hasTelegram: YesNo;
-  contactTelegram: string;
+export type AuditLeadPayload = {
+  companyName: string;
+  yandexMapsUrl: string;
+  contact: string;
+  consent: true;
 };
 
-const BUSINESS_TYPES: BusinessType[] = ["marketplace", "online", "offline"];
-const YES_NO: YesNo[] = ["yes", "no"];
+export type LeadPayload = LeadAnswers;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isBusinessType(value: unknown): value is BusinessType {
-  return typeof value === "string" && BUSINESS_TYPES.includes(value as BusinessType);
+function requiredText(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
-function isYesNo(value: unknown): value is YesNo {
-  return typeof value === "string" && YES_NO.includes(value as YesNo);
+function isYandexMapsUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return (
+      url.protocol === "https:" &&
+      (url.hostname === "yandex.ru" ||
+        url.hostname.endsWith(".yandex.ru") ||
+        url.hostname === "yandex.com" ||
+        url.hostname.endsWith(".yandex.com"))
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function parseLeadPayload(
@@ -32,51 +39,54 @@ export function parseLeadPayload(
     return { ok: false, error: "Некорректные данные заявки" };
   }
 
-  const business = body.business;
-  const businessLabel = body.businessLabel;
-  const concern = body.concern;
-  const hasWebsite = body.hasWebsite;
-  const hasTelegram = body.hasTelegram;
-  const contactTelegram = body.contactTelegram;
+  const companyName = requiredText(body.companyName);
+  const yandexMapsUrl = requiredText(body.yandexMapsUrl);
+  const contact = requiredText(body.contact);
 
-  if (!isBusinessType(business)) {
-    return { ok: false, error: "Укажите тип бизнеса" };
+  if (!companyName) {
+    return { ok: false, error: "Укажите название компании" };
   }
 
-  if (typeof businessLabel !== "string" || !businessLabel.trim()) {
-    return { ok: false, error: "Укажите тип бизнеса" };
+  if (!yandexMapsUrl || !isYandexMapsUrl(yandexMapsUrl)) {
+    return { ok: false, error: "Укажите корректную ссылку на Яндекс Карты" };
   }
 
-  if (typeof concern !== "string" || !concern.trim()) {
-    return { ok: false, error: "Укажите, что беспокоит" };
+  if (!contact || contact.length < 5) {
+    return { ok: false, error: "Укажите Telegram или телефон" };
   }
 
-  if (!isYesNo(hasWebsite)) {
-    return { ok: false, error: "Укажите, есть ли сайт" };
-  }
-
-  if (!isYesNo(hasTelegram)) {
-    return { ok: false, error: "Укажите, есть ли Telegram" };
-  }
-
-  if (typeof contactTelegram !== "string" || !contactTelegram.trim()) {
-    return { ok: false, error: "Укажите Telegram для связи" };
+  if (body.consent !== true) {
+    return { ok: false, error: "Необходимо согласие на обработку данных" };
   }
 
   return {
     ok: true,
     data: {
-      business,
-      businessLabel: businessLabel.trim(),
-      concern: concern.trim(),
-      hasWebsite,
-      hasTelegram,
-      contactTelegram: contactTelegram.trim(),
+      business: "offline",
+      businessLabel: companyName,
+      concern: yandexMapsUrl,
+      hasWebsite: "no",
+      hasTelegram: contact.includes("@") ? "yes" : "no",
+      contactTelegram: contact,
+      requestType: "audit",
+      companyName,
+      yandexMapsUrl,
+      contact,
     },
   };
 }
 
 export function formatLeadMessage(lead: LeadPayload): string {
+  if (lead.requestType === "audit") {
+    return [
+      "🆕 Заявка на бесплатный аудит — KATOSIK STUDIO",
+      "",
+      `Компания: ${lead.companyName ?? lead.businessLabel}`,
+      `Яндекс Карты: ${lead.yandexMapsUrl ?? lead.concern}`,
+      `Контакт: ${lead.contact ?? lead.contactTelegram}`,
+    ].join("\n");
+  }
+
   const website = lead.hasWebsite === "yes" ? "Да" : "Нет";
   const telegram = lead.hasTelegram === "yes" ? "Да" : "Нет";
 

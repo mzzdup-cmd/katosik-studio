@@ -9,10 +9,10 @@ export default function SpasiboPage() {
           Спасибо!
         </h1>
         <p className="mt-5 text-base leading-relaxed text-text-muted md:text-lg">
-          Мы получили вашу заявку.
+          Я получила вашу заявку на бесплатный аудит.
         </p>
         <p className="mt-2 text-base leading-relaxed text-text-muted md:text-lg">
-          В ближайшее время свяжемся с вами в Telegram.
+          Свяжусь с вами по указанному контакту.
         </p>
         <Button variant="default" size="lg" className="mt-10 rounded-[14px]" asChild>
           <Link href="/">Вернуться на главную</Link>

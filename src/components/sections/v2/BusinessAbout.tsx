@@ -4,77 +4,17 @@ import Image from "next/image";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PUBLIC_SECTIONS } from "@/config/public-nav";
 
-const founderPhoto = {
-  src: "/about/photo.png",
-  width: 640,
-  height: 800,
-};
-
-const aboutBlocks = [
-  {
-    title: "Кто мы",
-    text: "KATOSIK STUDIO — команда, которая помогает бизнесу выстроить систему роста: от первой заявки до масштабирования процессов.",
-  },
-  {
-    title: "Чем занимаемся",
-    text: "Анализируем процессы, находим точки роста и внедряем решения для маркетплейсов, онлайн- и оффлайн-бизнеса.",
-  },
-  {
-    title: "Почему начали",
-    text: "Мы видели, как компании теряют деньги и время из-за хаоса в процессах, разрозненных инструментов и отсутствия понятного плана.",
-  },
-  {
-    title: "Что внедряем",
-    text: "Telegram-воронки, CRM, автоматизацию заявок, AI-инструменты, аналитику и контент-системы для маркетплейсов.",
-  },
-  {
-    title: "Почему нам можно доверять",
-    text: "Работаем прозрачно: сначала диагностика, затем персональный план и поэтапное внедрение. Каждый шаг понятен и измерим.",
-  },
-];
-
 export function BusinessAbout() {
   return (
-    <section
-      id={PUBLIC_SECTIONS.about}
-      data-header-theme="dark"
-      className="v2-section-py scroll-mt-20 bg-[#090909] md:scroll-mt-24"
-    >
+    <section id={PUBLIC_SECTIONS.about} className="v2-section-py scroll-mt-20 bg-white md:scroll-mt-24">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <FadeIn>
-          <div className="mb-5 h-px w-10 bg-accent" />
-          <h2 className="text-3xl font-medium tracking-tight text-[#FFFFFF] md:text-5xl md:leading-[1.1]">
-            О компании
-          </h2>
-        </FadeIn>
-
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[240px_1fr] lg:gap-14">
-          <FadeIn delay={0.06}>
-            <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-[20px] border border-[#333333] lg:mx-0">
-              <Image
-                src={founderPhoto.src}
-                alt="Основатель KATOSIK STUDIO"
-                width={founderPhoto.width}
-                height={founderPhoto.height}
-                className="h-auto w-full object-cover"
-                priority={false}
-              />
-            </div>
-          </FadeIn>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            {aboutBlocks.map((block, index) => (
-              <FadeIn key={block.title} delay={0.08 + index * 0.06}>
-                <article className="rounded-[16px] border border-[#333333] bg-[#141414] p-6 md:p-7">
-                  <h3 className="text-lg font-medium tracking-tight text-[#FFFFFF] md:text-xl">
-                    {block.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#C8C8C8] md:text-[15px]">
-                    {block.text}
-                  </p>
-                </article>
-              </FadeIn>
-            ))}
+        <FadeIn><div className="mb-5 h-px w-10 bg-accent" /><h2 className="text-3xl font-medium tracking-tight text-text-primary md:text-5xl">О KATOSIK STUDIO</h2></FadeIn>
+        <div className="mt-12 grid gap-10 lg:grid-cols-[320px_1fr] lg:gap-16">
+          <FadeIn><div className="overflow-hidden rounded-[22px] bg-surface-light"><Image src="/about/photo.png" alt="Екатерина Бакаева, основатель KATOSIK STUDIO" width={640} height={800} className="h-auto w-full object-cover" /><div className="p-5"><p className="font-medium text-text-primary">Екатерина Бакаева</p><p className="mt-1 text-sm text-text-muted">Основатель KATOSIK STUDIO</p></div></div></FadeIn>
+          <div className="space-y-6">
+            <FadeIn delay={.05}><article className="v2-card p-7 md:p-9"><p className="text-xl leading-relaxed text-text-primary">KATOSIK STUDIO — студия цифровой упаковки для офлайн-бизнеса.</p><p className="mt-5 leading-relaxed text-text-muted">Я помогаю привести в порядок площадки, через которые клиент знакомится с компанией: карты, бизнес-каналы, контент и связанные цифровые материалы.</p></article></FadeIn>
+            <FadeIn delay={.1}><article className="v2-card p-7 md:p-9"><h3 className="text-xl font-medium text-text-primary">Почему появился KATOSIK AI</h3><p className="mt-5 leading-relaxed text-text-muted">При работе с цифровыми площадками постоянно повторяются одни и те же вопросы: что должно быть в карточке, какие фотографии нужны, что писать в канале, как отвечать клиентам и как использовать AI.</p><p className="mt-4 leading-relaxed text-text-muted">Поэтому я собрала всё в одну последовательную систему, которую можно внедрить самостоятельно внутри бизнеса.</p></article></FadeIn>
+            <FadeIn delay={.15}><p className="text-sm leading-relaxed text-text-muted">Работаю с визуальной упаковкой и цифровыми продуктами, проектирую материалы и рабочие системы для бизнеса, использую AI как инструмент для ускорения анализа, контента и производства.</p></FadeIn>
           </div>
         </div>
       </div>
