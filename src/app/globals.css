@@ -153,3 +153,8 @@ html[lang="zh-CN"] body {
 .katosik-legal .bg-white {
   background-color: #ffffff;
 }
+
+.lesnaya-demo {
+  /* Restore Tailwind's native white token for this self-contained demo theme. */
+  --white: #ffffff;
+}

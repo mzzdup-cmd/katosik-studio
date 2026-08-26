@@ -12,6 +12,7 @@ import { ServiceOptions } from "@/components/sections/v2/ServiceOptions";
 import { LandingService } from "@/components/sections/v2/LandingService";
 import { ConceptShowcase } from "@/components/sections/v2/ConceptShowcase";
 import { FAQ } from "@/components/sections/v2/FAQ";
+import { PackagingShowcase } from "@/components/sections/v2/PackagingShowcase";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <KatosikAI />
         <ServiceOptions />
         <BusinessProcess />
+        <PackagingShowcase />
         <LandingService />
         <ConceptShowcase />
         <BusinessAbout />

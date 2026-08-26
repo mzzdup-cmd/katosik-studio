@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { FormEvent, useState } from "react";
-import { Check, CheckCircle2, FileText } from "lucide-react";
+import { Check, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,22 +15,20 @@ const results = ["Общая оценка", "Оценки основных бл�
 
 function AuditPreview() {
   return (
-    <div className="relative mx-auto h-[330px] max-w-[420px] md:h-[390px]" aria-label="Превью трёхстраничного PDF-аудита">
-      {[2, 1, 0].map((page) => (
-        <div
-          key={page}
-          className="absolute inset-x-0 mx-auto h-[310px] w-[76%] rounded-[18px] border border-black/10 bg-white p-6 shadow-[0_25px_60px_-28px_rgba(0,0,0,.35)] md:h-[360px]"
-          style={{ transform: `translate(${page * 18}px, ${page * 14}px) rotate(${page * 2 - 2}deg)`, zIndex: 3 - page }}
-        >
-          <div className="flex items-center justify-between"><span className="text-[10px] font-semibold tracking-wider">KATOSIK STUDIO</span><FileText className="h-4 w-4" /></div>
-          <p className="mt-8 text-xs text-text-subtle">ЭКСПРЕСС-АУДИТ</p>
-          <p className="mt-2 text-xl font-medium">Карточка бизнеса</p>
-          <div className="mt-8 flex items-end gap-3"><span className="text-5xl font-medium">7.4</span><span className="pb-1 text-sm text-text-muted">из 10</span></div>
-          <div className="mt-8 space-y-3">{[82, 64, 74].map((width) => <div key={width} className="h-2 rounded-full bg-[#ececec]"><div className="h-full rounded-full bg-accent" style={{ width: `${width}%` }} /></div>)}</div>
-          <p className="mt-8 text-[10px] text-text-subtle">Демонстрационный вид отчёта</p>
-        </div>
-      ))}
-    </div>
+    <figure className="mx-auto mt-10 w-full max-w-[520px]">
+      <div className="relative aspect-[1122/1402] overflow-hidden rounded-[24px] bg-[#0b0b0b] shadow-[0_32px_80px_-34px_rgba(0,0,0,.6)]">
+        <Image
+          src="/showcase/audit-demo.png"
+          alt="Демонстрационный пример экспресс-аудита KATOSIK STUDIO"
+          fill
+          sizes="(max-width: 1024px) 90vw, 520px"
+          className="object-contain"
+        />
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-text-subtle">
+        Демонстрационный пример отчёта
+      </figcaption>
+    </figure>
   );
 }
 
