@@ -9,6 +9,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PUBLIC_SECTIONS } from "@/config/public-nav";
+import { collectClientAttribution } from "@/lib/collect-attribution";
+
+const SUBMIT_ERROR_MESSAGE =
+  "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.";
 
 const checks = ["Основная информация", "Фотографии", "Услуги / товары", "Отзывы и репутация", "Путь клиента до обращения"];
 const results = ["Общая оценка", "Оценки основных блоков", "Главная точка роста", "Три приоритетных изменения", "Варианты дальнейшего внедрения"];
@@ -46,25 +50,33 @@ export function BusinessQuickCheck() {
     setError(null);
 
     try {
-      const response = await fetch("/api/v1/leads", {
+      const attribution = collectClientAttribution();
+      const response = await fetch("/api/audit-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          companyName: formData.get("companyName"),
-          yandexMapsUrl: formData.get("yandexMapsUrl"),
+          company: formData.get("companyName"),
+          yandexUrl: formData.get("yandexMapsUrl"),
           contact: formData.get("contact"),
           consent: formData.get("consent") === "on",
+          pageUrl: attribution.pageUrl,
+          referrer: attribution.referrer,
+          utmSource: attribution.utmSource,
+          utmMedium: attribution.utmMedium,
+          utmCampaign: attribution.utmCampaign,
+          utmContent: attribution.utmContent,
+          utmTerm: attribution.utmTerm,
         }),
       });
-      const payload = (await response.json()) as { error?: string };
-      if (!response.ok) {
-        setError(payload.error ?? "Не удалось отправить заявку");
+      const payload = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !payload.ok) {
+        setError(payload.error ?? SUBMIT_ERROR_MESSAGE);
         return;
       }
       form.reset();
       setSuccess(true);
     } catch {
-      setError("Не удалось отправить заявку. Попробуйте ещё раз позже.");
+      setError(SUBMIT_ERROR_MESSAGE);
     } finally {
       setIsSubmitting(false);
     }
